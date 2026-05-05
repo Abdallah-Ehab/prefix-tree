@@ -15,11 +15,11 @@ let currentCount = 0;
 
 class TrieNode {
   idx: number
-  children: { [key: string]: TrieNode) =  { }
-endofWord: boolean = false
-constructor() {
-  this.idx = currentCount++;
-}
+  children: { [key: string]: TrieNode } = {}
+  endofWord: boolean = false
+  constructor() {
+    this.idx = currentCount++;
+  }
 }
 
 

@@ -1,0 +1,12 @@
+digraph D {
+
+ROOT0 -> ROOT1 [label=h]
+ROOT1 -> ROOT2 [label=e]
+ROOT2 -> ROOT3 [label=l]
+ROOT3 -> ROOT4 [label=l]
+ROOT4 -> ROOT5 [label=o]
+ROOT3 -> ROOT6 [label=i]
+ROOT6 -> ROOT7 [label=u]
+ROOT7 -> ROOT8 [label=m]
+}
+
