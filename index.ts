@@ -6,20 +6,27 @@
 //
 //    
 //
+//
+//
+//
+
+let currentCount = 0;
+
+
 class TrieNode {
   idx: number
-  children: { [key: string]: TrieNode } | null = null
-  endofWord: boolean = false
-  constructor(idx: number) {
-    this.idx = idx;
-  }
+  children: { [key: string]: TrieNode) =  { }
+endofWord: boolean = false
+constructor() {
+  this.idx = currentCount++;
+}
 }
 
 
 class Trie {
   root: TrieNode;
   constructor() {
-    this.root = new TrieNode(0)
+    this.root = new TrieNode()
   }
 
   addWord(word: string): void {
@@ -32,7 +39,7 @@ class Trie {
     var currentNode: TrieNode = this.root;
     for (var char of word) {
       if (!(char in currentNode.children!)) {
-        currentNode.children![char] = new TrieNode(currentNode.idx + 1);
+        currentNode.children![char] = new TrieNode();
       }
       currentNode = currentNode.children![char]
     }
@@ -45,15 +52,15 @@ class Trie {
   }
 
   visualize(root: TrieNode): void {
-    if (!root.children) {
+    if (Object.keys(root.children).length == 0) {
       return;
     }
-    console.log("digraph D {\n")
+    if (root === this.root) console.log("digraph D {\n")
     for (let key of Object.keys(root.children)) {
       console.log(`ROOT${root.children[key].idx} -> ROOT${root.children[key].idx + 1}[label=${key}]`)
       this.visualize(root.children[key])
     }
-    console.log("}\n")
+    if (root === this.root) console.log("}\n")
   }
 }
 
