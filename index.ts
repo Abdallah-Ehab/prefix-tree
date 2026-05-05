@@ -51,13 +51,13 @@ class Trie {
 
   }
 
-  visualize(root: TrieNode): void {
+  visualize(root: TrieNode = this.root): void {
     if (Object.keys(root.children).length == 0) {
       return;
     }
     if (root === this.root) console.log("digraph D {\n")
     for (let key of Object.keys(root.children)) {
-      console.log(`ROOT${root.children[key].idx} -> ROOT${root.children[key].idx + 1}[label=${key}]`)
+      console.log(`ROOT${root.idx} -> ROOT${root.children[key].idx} [label=${key}]`)
       this.visualize(root.children[key])
     }
     if (root === this.root) console.log("}\n")
@@ -73,4 +73,4 @@ trie.addWord(
 
 trie.addWord("helium");
 
-trie.visualize(trie.root);
+trie.visualize();
